@@ -1,0 +1,56 @@
+/* Tính cả padding và viền vào chiều rộng, tránh bị tràn màn hình */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f5f7;
+  color: #1f2430;
+}
+
+/* Cột nội dung ở giữa; trên điện thoại tự chiếm hết chiều ngang */
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+
+.card, .list li {
+  background: #fff;
+  border: 1px solid #dde0e6;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.card h2, .card h3 { margin-top: 0; }
+
+label { display: block; margin-bottom: 12px; font-size: 14px; }
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  font: inherit;
+  font-size: 16px; /* từ 16px trở lên thì iPhone không tự phóng to khi gõ */
+  border: 1px solid #c5c9d2;
+  border-radius: 8px;
+}
+
+button {
+  padding: 10px 16px;
+  font: inherit;
+  border: 1px solid #2f5fd0;
+  border-radius: 8px;
+  background: #2f5fd0;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secondary { background: #fff; color: #2f5fd0; }
+button.danger { background: #fff; color: #b3261e; border-color: #b3261e; }
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.list { list-style: none; padding: 0; }
+.list li { margin-bottom: 8px; overflow-wrap: anywhere; }
+.list p { margin: 4px 0 8px; }
+
+.term { font-size: 20px; font-weight: 600; }
+.muted { color: #666c7a; font-size: 14px; }

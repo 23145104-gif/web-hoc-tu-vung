@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <!-- Dòng này giúp trang co giãn đúng trên điện thoại -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Học từ vựng</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Học từ vựng</h1>
+
+    <!-- MÀN HÌNH ĐĂNG NHẬP -->
+    <form id="login-form" class="card" hidden>
+      <h2>Đăng nhập</h2>
+      <label>Email
+        <input name="email" type="email" required autocomplete="username">
+      </label>
+      <label>Mật khẩu
+        <input name="password" type="password" required autocomplete="current-password">
+      </label>
+      <button type="submit">Đăng nhập</button>
+    </form>
+
+    <!-- MÀN HÌNH 1: danh sách bộ từ -->
+    <section id="deck-screen" hidden>
+      <button type="button" id="logout-button" class="secondary">Đăng xuất</button>
+      <form id="deck-form" class="card">
+        <h2>Tạo bộ từ mới</h2>
+        <label>Tên bộ từ
+          <input name="name" required placeholder="Ví dụ: Sách trang 12">
+        </label>
+        <label>Ngôn ngữ
+          <select name="language">
+            <option value="en">Tiếng Anh</option>
+            <option value="ja">Tiếng Nhật</option>
+          </select>
+        </label>
+        <button type="submit">Tạo bộ từ</button>
+      </form>
+
+      <ul id="deck-list" class="list"></ul>
+    </section>
+
+    <!-- MÀN HÌNH 2: các từ trong một bộ -->
+    <section id="word-screen" hidden>
+      <button type="button" id="back-button" class="secondary">← Các bộ từ</button>
+      <h2 id="deck-title"></h2>
+
+      <form id="word-form" class="card">
+        <h3 id="word-form-title">Thêm từ</h3>
+        <label>Từ
+          <input name="term" required autocomplete="off">
+        </label>
+        <label><span id="reading-label">Phiên âm</span>
+          <input name="reading" autocomplete="off">
+        </label>
+        <label>Loại từ
+          <select name="pos">
+            <option value="">(không rõ)</option>
+            <option>danh từ</option>
+            <option>động từ</option>
+            <option>tính từ</option>
+            <option>trạng từ</option>
+            <option>cụm từ</option>
+            <option>thành ngữ</option>
+          </select>
+        </label>
+        <label>Nghĩa tiếng Việt
+          <input name="meaning" required autocomplete="off">
+        </label>
+        <label>Câu ví dụ
+          <textarea name="example" rows="2"></textarea>
+        </label>
+        <div class="row">
+          <button type="submit" id="save-word">Thêm từ</button>
+          <button type="button" id="cancel-edit" class="secondary" hidden>Hủy sửa</button>
+        </div>
+      </form>
+
+      <p id="word-count"></p>
+      <ul id="word-list" class="list"></ul>
+    </section>
+  </main>
+
+  <!-- Thứ tự quan trọng: store.js phải được nạp trước app.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
