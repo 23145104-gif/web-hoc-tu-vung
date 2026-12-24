@@ -122,12 +122,23 @@
       </details>
 
       <form id="scan-form" class="card">
-        <h2>Lọc từ từ văn bản</h2>
+        <h2>Lọc từ từ ảnh, PDF hoặc văn bản</h2>
+        <label>Kiểu văn bản
+          <select name="kind">
+            <option value="reading">Bài đọc: chỉ lọc từ đáng học</option>
+            <option value="list">Bảng từ vựng: lấy hết</option>
+          </select>
+        </label>
         <label>Trình độ của bạn
           <select name="level"></select>
         </label>
-        <label>Dán văn bản vào đây
-          <textarea name="text" rows="8" maxlength="10000" required></textarea>
+        <label>Chụp ảnh hoặc chọn tệp (ảnh, PDF)
+          <input id="scan-files" type="file" accept="image/*,application/pdf" multiple>
+        </label>
+        <p class="muted">Trên máy tính có thể dán ảnh chụp màn hình bằng Ctrl+V.</p>
+        <ul id="file-list"></ul>
+        <label>Hoặc dán văn bản
+          <textarea name="text" rows="6" maxlength="10000"></textarea>
         </label>
         <button type="submit">Lọc từ</button>
       </form>

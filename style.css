@@ -73,3 +73,6 @@ details[open] summary { margin-bottom: 12px; }
 .check { display: flex; align-items: center; gap: 8px; margin: 0; }
 .check input { width: 20px; height: 20px; margin: 0; }
 #review-list input:not([type="checkbox"]), #review-list select { margin-top: 8px; }
+#file-list { padding-left: 18px; overflow-wrap: anywhere; }
+#file-list li { margin-bottom: 8px; }
+#file-list button { margin-left: 8px; padding: 4px 10px; }
