@@ -46,6 +46,11 @@ const store = {
     check(await (id ? table.update(row).eq("id", id) : table.insert(row)));
   },
 
+  // Thêm nhiều từ trong một lần gọi
+  async addWords(deckId, words) {
+    check(await db.from("words").insert(words.map((w) => ({ ...w, deck_id: deckId }))));
+  },
+
   async deleteWord(wordId) {
     check(await db.from("words").delete().eq("id", wordId));
   },

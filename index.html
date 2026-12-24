@@ -47,7 +47,10 @@
     <section id="word-screen" hidden>
       <button type="button" id="back-button" class="secondary">← Các bộ từ</button>
       <h2 id="deck-title"></h2>
-      <button type="button" id="quiz-button">Ôn tập</button>
+      <div class="row">
+        <button type="button" id="quiz-button">Ôn tập</button>
+        <button type="button" id="scan-button" class="secondary">Lọc từ bằng AI</button>
+      </div>
 
       <form id="word-form" class="card">
         <h3 id="word-form-title">Thêm từ</h3>
@@ -103,6 +106,38 @@
 
       <div id="quiz-box" class="card" hidden></div>
     </section>
+
+    <!-- MÀN HÌNH 4: lọc từ bằng AI -->
+    <section id="scan-screen" hidden>
+      <button type="button" id="scan-exit" class="secondary">← Về danh sách từ</button>
+
+      <details id="ai-settings" class="card">
+        <summary>Cài đặt AI</summary>
+        <label>Gemini API key
+          <input id="ai-key" type="password" autocomplete="off">
+        </label>
+        <label>Model
+          <input id="ai-model" autocomplete="off">
+        </label>
+      </details>
+
+      <form id="scan-form" class="card">
+        <h2>Lọc từ từ văn bản</h2>
+        <label>Trình độ của bạn
+          <select name="level"></select>
+        </label>
+        <label>Dán văn bản vào đây
+          <textarea name="text" rows="8" maxlength="10000" required></textarea>
+        </label>
+        <button type="submit">Lọc từ</button>
+      </form>
+
+      <form id="review-form" hidden>
+        <p>Kiểm tra lại, AI có thể sai. Bỏ tick những từ không muốn lưu.</p>
+        <ul id="review-list" class="list"></ul>
+        <button type="submit">Lưu các từ đã tick</button>
+      </form>
+    </section>
   </main>
 
   <!-- Thứ tự quan trọng: store.js phải được nạp trước app.js -->
@@ -111,5 +146,7 @@
   <script src="store.js"></script>
   <script src="app.js"></script>
   <script src="quiz.js"></script>
+  <script src="ai.js"></script>
+  <script src="scan.js"></script>
 </body>
 </html>

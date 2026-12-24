@@ -65,3 +65,11 @@ button.wrong { background: #fbe0de; border-color: #b3261e; color: #8c1d17; }
 .good { color: #1e7d3c; }
 .bad { color: #b3261e; }
 #quiz-box form button { margin-top: 8px; }
+
+/* ---------- Lọc từ bằng AI ---------- */
+#scan-screen > .card { margin-top: 12px; }
+summary { cursor: pointer; }
+details[open] summary { margin-bottom: 12px; }
+.check { display: flex; align-items: center; gap: 8px; margin: 0; }
+.check input { width: 20px; height: 20px; margin: 0; }
+#review-list input:not([type="checkbox"]), #review-list select { margin-top: 8px; }
