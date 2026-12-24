@@ -47,6 +47,7 @@
     <section id="word-screen" hidden>
       <button type="button" id="back-button" class="secondary">← Các bộ từ</button>
       <h2 id="deck-title"></h2>
+      <button type="button" id="quiz-button">Ôn tập</button>
 
       <form id="word-form" class="card">
         <h3 id="word-form-title">Thêm từ</h3>
@@ -82,6 +83,26 @@
       <p id="word-count"></p>
       <ul id="word-list" class="list"></ul>
     </section>
+
+    <!-- MÀN HÌNH 3: ôn tập -->
+    <section id="quiz-screen" hidden>
+      <button type="button" id="quiz-exit" class="secondary">← Về danh sách từ</button>
+
+      <form id="quiz-setup" class="card">
+        <h2>Ôn tập</h2>
+        <label>Kiểu bài
+          <select name="mode">
+            <option value="choose-meaning">Trắc nghiệm: từ → nghĩa</option>
+            <option value="choose-term">Trắc nghiệm: nghĩa → từ</option>
+            <option value="type-term">Gõ đáp án: nghĩa → từ</option>
+            <option value="type-meaning">Gõ đáp án: từ → nghĩa</option>
+          </select>
+        </label>
+        <button type="submit">Bắt đầu</button>
+      </form>
+
+      <div id="quiz-box" class="card" hidden></div>
+    </section>
   </main>
 
   <!-- Thứ tự quan trọng: store.js phải được nạp trước app.js -->
@@ -89,5 +110,6 @@
   <script src="config.js"></script>
   <script src="store.js"></script>
   <script src="app.js"></script>
+  <script src="quiz.js"></script>
 </body>
 </html>

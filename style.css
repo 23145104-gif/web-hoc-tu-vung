@@ -54,3 +54,14 @@ button.danger { background: #fff; color: #b3261e; border-color: #b3261e; }
 
 .term { font-size: 20px; font-weight: 600; }
 .muted { color: #666c7a; font-size: 14px; }
+
+/* ---------- Ôn tập ---------- */
+#quiz-screen > .card { margin-top: 12px; }
+.choices { display: grid; gap: 8px; }
+.choices button { text-align: left; overflow-wrap: anywhere; }
+button.correct { background: #dcf3e2; border-color: #1e7d3c; color: #14532a; }
+button.wrong { background: #fbe0de; border-color: #b3261e; color: #8c1d17; }
+.feedback { margin-top: 16px; overflow-wrap: anywhere; }
+.good { color: #1e7d3c; }
+.bad { color: #b3261e; }
+#quiz-box form button { margin-top: 8px; }
